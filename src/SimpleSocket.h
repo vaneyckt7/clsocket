@@ -452,8 +452,7 @@ public:
     /// Returns clients Internet host address as a string in standard numbers-and-dots notation.
     ///  @return NULL if invalid
     const char *GetClientAddr() {
-#pragma warning( disable : 4996 )
-        return inet_ntoa(m_stClientSockaddr.sin_addr);
+        return inet_ntop(AF_INET, &m_stClientSockaddr.sin_addr, m_szClientAddr, sizeof(m_szClientAddr));
     };
 
     /// Returns the port number on which the client is connected.
@@ -465,8 +464,7 @@ public:
     /// Returns server Internet host address as a string in standard numbers-and-dots notation.
     ///  @return NULL if invalid
     const char *GetServerAddr() {
-#pragma warning( disable : 4996 )
-        return inet_ntoa(m_stServerSockaddr.sin_addr);
+        return inet_ntop(AF_INET, &m_stServerSockaddr.sin_addr, m_szServerAddr, sizeof(m_szServerAddr));
     };
 
     /// Returns the port number on which the server is connected.
@@ -569,6 +567,8 @@ protected:
     struct timeval       m_stSendTimeout;     /// send timeout
     struct sockaddr_in   m_stServerSockaddr;  /// server address
     struct sockaddr_in   m_stClientSockaddr;  /// client address
+    char                 m_szServerAddr[INET_ADDRSTRLEN];  /// GetServerAddr() text
+    char                 m_szClientAddr[INET_ADDRSTRLEN];  /// GetClientAddr() text
     struct sockaddr_in   m_stMulticastGroup;  /// multicast group to bind to
     struct linger        m_stLinger;          /// linger flag
     CStatTimer           m_timer;             /// internal statistics.
